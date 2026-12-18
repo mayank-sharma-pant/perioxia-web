@@ -13,7 +13,7 @@ const footerLinks = [
 ];
 
 const socialLinks = [
-  { label: "WhatsApp", href: "https://wa.me/917042701064" },
+  { label: "WhatsApp", href: "https://wa.me/916239060064" },
   { label: "info@perioxia.com", href: "mailto:info@perioxia.com" },
   { label: "mayanksharma@perioxia.com", href: "mailto:mayanksharma@perioxia.com" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/perioxia-technology/" },
