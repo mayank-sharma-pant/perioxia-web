@@ -83,6 +83,32 @@ const panels: Panel[] = [
     teamSize: "2 engineers",
   },
   {
+    name: "Perioxia ERP",
+    status: "Live",
+    desc: "An operations platform that unifies finance, inventory, and internal workflows.",
+    cta: "View Product",
+    href: "https://erp.perioxia.com/",
+    previewTitle: "Operations core",
+    previewRows: [
+      { label: "Modules live", value: "Finance + Ops" },
+      { label: "Workflow coverage", value: "Expanding" },
+      { label: "System sync", value: "Connected" },
+    ],
+    fullDescription:
+      "Perioxia ERP is our unified enterprise operations platform — built to connect finance, inventory, procurement, and internal workflows in one coherent system. Rather than stitching together disconnected tools, we're designing a single operational layer where teams can track resources, run processes, and make decisions from shared, reliable data. It sits alongside our CRM and product stack as the backbone for day-to-day business execution.",
+    keyFeatures: [
+      "Unified finance and inventory modules",
+      "Workflow automation for internal operations",
+      "Shared data layer across business units",
+      "Role-based access for ops and finance teams",
+      "Audit trails for compliance-ready reporting",
+      "Integration paths to CRM and internal tools",
+    ],
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Node.js", "TailwindCSS", "Docker"],
+    timeline: "Live — continuous expansion",
+    teamSize: "2 engineers + ops partners",
+  },
+  {
     name: "Infrastructure & R&D",
     status: "Ongoing",
     desc: "The underlying architecture and specialized labs that power our product ecosystem.",

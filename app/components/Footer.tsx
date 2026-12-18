@@ -14,7 +14,8 @@ const footerLinks = [
 
 const socialLinks = [
   { label: "WhatsApp", href: "https://wa.me/917042701064" },
-  { label: "Email", href: "mailto:info@perioxia.com" },
+  { label: "info@perioxia.com", href: "mailto:info@perioxia.com" },
+  { label: "mayanksharma@perioxia.com", href: "mailto:mayanksharma@perioxia.com" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/perioxia-technology/" },
 ];
 
@@ -70,12 +71,28 @@ export default function Footer() {
               {submitted ? "Sent ✓" : "Send Signal"}
             </button>
           </form>
-          <div className="mt-3 flex flex-col gap-2">
-            <p className="text-xs text-secondary">
-              {submitted
-                ? "Thanks! We'll get back to you shortly."
-                : "Or email: info@perioxia.com"}
-            </p>
+          <div className="mt-5 flex flex-col gap-2">
+            {submitted ? (
+              <p className="text-base text-secondary">
+                Thanks! We&apos;ll get back to you shortly.
+              </p>
+            ) : (
+              <div className="flex flex-col gap-2 text-base sm:text-lg text-secondary">
+                <span>Or email:</span>
+                <a
+                  href="mailto:info@perioxia.com"
+                  className="font-medium text-primary hover:text-[var(--accent)] transition-colors"
+                >
+                  info@perioxia.com
+                </a>
+                <a
+                  href="mailto:mayanksharma@perioxia.com"
+                  className="font-medium text-primary hover:text-[var(--accent)] transition-colors"
+                >
+                  mayanksharma@perioxia.com
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
@@ -91,12 +108,12 @@ export default function Footer() {
             <p className="text-[10px] uppercase tracking-[0.2em] text-secondary mb-3">
               Connect
             </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
+            <div className="flex flex-col gap-3">
               {socialLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-sm font-medium text-secondary hover:text-[var(--accent)] transition-colors"
+                  className="text-base sm:text-lg font-medium text-secondary hover:text-[var(--accent)] transition-colors break-all"
                   target={link.href.startsWith("http") ? "_blank" : "_self"}
                   rel="noopener noreferrer"
                 >

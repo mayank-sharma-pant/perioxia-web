@@ -73,6 +73,21 @@ export default function Contact() {
           <p className="mt-4 text-sm text-secondary max-w-xl">
             Interested in our products, have feedback, or want to explore a collaboration? We&apos;d love to hear from you.
           </p>
+          <div className="mt-8 space-y-3">
+            <p className="text-xs uppercase tracking-[0.3em] text-secondary">Email us</p>
+            <a
+              href="mailto:info@perioxia.com"
+              className="block text-lg sm:text-xl font-medium text-primary hover:text-[var(--accent)] transition-colors"
+            >
+              info@perioxia.com
+            </a>
+            <a
+              href="mailto:mayanksharma@perioxia.com"
+              className="block text-lg sm:text-xl font-medium text-primary hover:text-[var(--accent)] transition-colors"
+            >
+              mayanksharma@perioxia.com
+            </a>
+          </div>
         </div>
 
         <div className="contact-item rounded-2xl border border-white/10 bg-surface p-8">

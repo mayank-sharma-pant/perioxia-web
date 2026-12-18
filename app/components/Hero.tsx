@@ -137,6 +137,14 @@ export default function Hero() {
              </div>
              <p className="text-xs text-white/60 leading-relaxed">Modular CRM architecture for product-led teams.</p>
           </a>
+
+          <a href="https://erp.perioxia.com/" target="_blank" rel="noopener noreferrer" className="block p-5 border border-white/10 bg-black/40 backdrop-blur-md hover:border-emerald-400/50 transition-all duration-300 group">
+             <div className="flex items-center justify-between mb-2">
+                <h3 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Perioxia ERP</h3>
+                <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-black bg-emerald-400 px-2 py-0.5 rounded-sm">Live</span>
+             </div>
+             <p className="text-xs text-white/60 leading-relaxed">Unified operations platform for finance, inventory, and workflows.</p>
+          </a>
         </div>
       </div>
     </section>
