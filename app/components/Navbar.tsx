@@ -50,12 +50,13 @@ export default function Navbar() {
             : "bg-[var(--bg-dark)]/40 backdrop-blur-md"
         }`}
       >
-        <div className="container mx-auto px-6 h-20 pt-4 flex items-center justify-between">
+        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           {/* Logo / Brand */}
           <Link
             href="/"
             onClick={(e) => handleScroll(e, "body")}
             className="hover:opacity-80 transition-opacity"
+            aria-label="Perioxia Technology home"
           >
             <Logo />
           </Link>
@@ -117,7 +118,7 @@ export default function Navbar() {
 
             {/* Menu Panel */}
             <motion.nav
-              className="absolute top-16 left-0 right-0 border-b border-white/10 bg-[var(--bg-dark)]/95 backdrop-blur-md py-6 px-6"
+              className="absolute top-20 left-0 right-0 border-b border-white/10 bg-[var(--bg-dark)]/95 backdrop-blur-md py-6 px-6"
               initial={{ y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -20, opacity: 0 }}
