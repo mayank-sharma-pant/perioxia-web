@@ -42,13 +42,10 @@ export default function Matrix3D() {
 
     let angleX = 0;
     let angleY = 0;
-    let animationFrameId: number;
+    let animationFrameId = 0;
 
-    const draw = () => {
+    const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
-
-      angleX += 0.001;
-      angleY += 0.002;
 
       const cosX = Math.cos(angleX);
       const sinX = Math.sin(angleX);
@@ -56,10 +53,10 @@ export default function Matrix3D() {
       const sinY = Math.sin(angleY);
 
       points.forEach((p) => {
-        let x1 = p.x * cosY - p.z * sinY;
-        let z1 = p.z * cosY + p.x * sinY;
-        let y2 = p.y * cosX - z1 * sinX;
-        let z2 = z1 * cosX + p.y * sinX;
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.z * cosY + p.x * sinY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + p.y * sinX;
 
         const distance = 800;
         const scale = distance / (distance + z2);
@@ -71,26 +68,33 @@ export default function Matrix3D() {
         ctx.font = `${Math.max(16 * scale, 4)}px monospace`;
         ctx.fillStyle = p.color + `${alpha * 0.9})`;
         ctx.fillText(p.char, xProjected, yProjected);
-        
-        // Slightly scramble characters occasionally
+
         if (Math.random() > 0.99) {
-            p.char = chars[Math.floor(Math.random() * chars.length)];
+          p.char = chars[Math.floor(Math.random() * chars.length)];
         }
       });
+    };
 
+    const draw = () => {
+      angleX += 0.001;
+      angleY += 0.002;
+      renderFrame();
       animationFrameId = requestAnimationFrame(draw);
     };
 
     draw();
 
     return () => {
-        cancelAnimationFrame(animationFrameId);
-        window.removeEventListener("resize", handleResize);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-60">
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-60"
+    >
       <canvas
         ref={canvasRef}
         className="w-full h-full drop-shadow-[0_0_15px_rgba(139,92,246,0.5)] object-cover"

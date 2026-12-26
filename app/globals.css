@@ -1,54 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-    --color-bg-dark: #030712;
-    --color-bg-surface: #0a0e17;
-    --color-bg-elevated: #111827;
-    --color-text-primary: #f9fafb;
-    --color-text-secondary: #9ca3af;
-    --color-accent: #8b5cf6;
-    
-    --color-border-subtle: rgba(255, 255, 255, 0.05);
-    
-    --glass-bg: rgba(10, 14, 23, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
+    --color-bg-dark: #0B0C0E;
+    --color-bg-surface: #121418;
+    --color-bg-elevated: #171A20;
+    --color-text-primary: #F4F3EF;
+    --color-text-secondary: #A1A1AA;
+    --color-accent: #4B6BFF;
+    --color-border-subtle: rgba(244, 243, 239, 0.12);
 }
 
 :root {
-    --bg-dark: #030712;
-    --bg-surface: #0a0e17;
-    --bg-elevated: #111827;
-    --text-primary: #f9fafb;
-    --text-secondary: #9ca3af;
-    --accent: #8b5cf6;
-    --border-subtle: rgba(255, 255, 255, 0.05);
-    --glass-bg: rgba(10, 14, 23, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --section-py: 8rem;
+    --bg-dark: #0B0C0E;
+    --bg-surface: #121418;
+    --bg-elevated: #171A20;
+    --text-primary: #F4F3EF;
+    --text-secondary: #A1A1AA;
+    --accent: #4B6BFF;
+    --border-subtle: rgba(244, 243, 239, 0.12);
+    --section-py: 6.5rem;
 }
 
 @layer base {
     html {
-        background-color: #030712;
-        color: #f9fafb;
+        background-color: var(--bg-dark);
+        color: var(--text-primary);
         scroll-padding-top: 5rem;
         scroll-behavior: smooth;
     }
-    
+
     body {
-        background-color: #030712;
-        color: #f9fafb;
-        font-family: 'Manrope', sans-serif;
-        overflow-x: hidden;
+        background-color: var(--bg-dark);
+        color: var(--text-primary);
+        font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
     }
-    
-    h1, h2, h3, h4, h5, h6 {
-        font-family: 'Space Grotesk', sans-serif;
-        letter-spacing: -0.03em;
-        line-height: 1.1;
+
+    h1, h2 {
+        font-family: var(--font-serif), Georgia, serif;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
     }
-    
+
+    h3, h4, h5, h6 {
+        font-family: var(--font-sans), system-ui, sans-serif;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+    }
+
     section {
         padding-top: var(--section-py);
         padding-bottom: var(--section-py);
@@ -62,15 +62,13 @@
     .text-secondary { color: var(--text-secondary); }
     .text-accent { color: var(--accent); }
     .border-subtle { border-color: var(--border-subtle); }
-    
-    .glass-panel {
-        background-color: var(--glass-bg);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid var(--glass-border);
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    .font-mono-tech { font-family: var(--font-mono), ui-monospace, monospace; }
+
+    .surface-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
     }
-    
+
     .nav-link {
         position: relative;
         padding-bottom: 2px;
@@ -79,25 +77,19 @@
         content: '';
         position: absolute;
         bottom: 0;
-        left: 50%;
+        left: 0;
         width: 0;
-        height: 1.5px;
-        background: var(--accent);
-        transition: all 0.3s ease;
-        transform: translateX(-50%);
+        height: 1px;
+        background: var(--text-primary);
+        transition: width 0.25s ease;
     }
     .nav-link:hover::after {
         width: 100%;
     }
-
-    .float-card {
-        transform-style: preserve-3d;
-        animation: floatCard 12s ease-in-out infinite;
-        transition: all 0.35s ease;
-    }
 }
 
-@keyframes floatCard {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
