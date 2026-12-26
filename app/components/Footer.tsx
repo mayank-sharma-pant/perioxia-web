@@ -19,7 +19,8 @@ const footerLinks = [
 
 const socialLinks = [
   { label: "WhatsApp", href: CONTACT_INFO.whatsappHref },
-  { label: "Email", href: `mailto:${CONTACT_INFO.email}` },
+  { label: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
+  { label: CONTACT_INFO.secondaryEmail, href: `mailto:${CONTACT_INFO.secondaryEmail}` },
   { label: "Phone", href: CONTACT_INFO.phoneHref },
   { label: "LinkedIn", href: CONTACT_INFO.linkedinHref },
 ];
@@ -95,6 +96,13 @@ export default function Footer() {
             </a>
             <span aria-hidden="true">·</span>
             <a
+              href={`mailto:${CONTACT_INFO.secondaryEmail}`}
+              className="text-primary hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
+            >
+              {CONTACT_INFO.secondaryEmail}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
               href={CONTACT_INFO.phoneHref}
               className="text-primary hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
             >
@@ -146,12 +154,12 @@ export default function Footer() {
                 <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-secondary mb-3">
                   Connect
                 </h3>
-                <div className="flex flex-wrap gap-x-4 gap-y-2">
+                <div className="flex flex-col gap-2">
                   {socialLinks.map((link) => (
                     <a
                       key={link.label}
                       href={link.href}
-                      className="text-sm text-secondary hover:text-primary transition-colors"
+                      className="text-sm text-secondary hover:text-primary transition-colors break-all w-fit"
                       target={link.href.startsWith("http") ? "_blank" : undefined}
                       rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     >

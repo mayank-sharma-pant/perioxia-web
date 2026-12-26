@@ -105,6 +105,25 @@ export default function Hero() {
               Structured 6-stage pipeline CRM for product-led operations.
             </p>
           </a>
+
+          <a
+            href="https://erp.perioxia.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block p-5 rounded-lg surface-card hover:border-[var(--accent)] transition-colors group"
+          >
+            <div className="flex items-center justify-between mb-1.5">
+              <h3 className="text-base font-semibold text-primary group-hover:text-[var(--accent)] transition-colors">
+                Perioxia ERP
+              </h3>
+              <span className="font-mono-tech text-[11px] uppercase tracking-wider text-secondary">
+                erp.perioxia.com ↗
+              </span>
+            </div>
+            <p className="text-sm text-secondary leading-relaxed">
+              Unified operations platform for finance, inventory, and workflows.
+            </p>
+          </a>
         </div>
       </div>
     </section>

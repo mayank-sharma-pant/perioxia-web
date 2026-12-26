@@ -88,7 +88,7 @@ export default function Contact() {
               Contact Our Team
             </SplitTextReveal>
             <p className="mt-4 text-base text-secondary max-w-xl leading-relaxed">
-              Interested in Visiblo, Perioxia CRM, or custom software engineering? Reach our teams in New Delhi; Gurugram, Haryana; and Noida, Uttar Pradesh.
+              Interested in Visiblo, Perioxia CRM, Perioxia ERP, or custom software engineering? Reach our teams in New Delhi; Gurugram, Haryana; and Noida, Uttar Pradesh.
             </p>
           </div>
 
@@ -100,6 +100,13 @@ export default function Contact() {
             >
               <Mail className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
               {CONTACT_INFO.email}
+            </a>
+            <a
+              href={`mailto:${CONTACT_INFO.secondaryEmail}`}
+              className="inline-flex items-center gap-2.5 rounded-md border border-[var(--border-subtle)] bg-surface px-4 py-2.5 text-primary hover:border-white/30 transition-colors"
+            >
+              <Mail className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
+              {CONTACT_INFO.secondaryEmail}
             </a>
             <a
               href={CONTACT_INFO.phoneHref}

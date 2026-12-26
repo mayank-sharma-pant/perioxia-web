@@ -28,10 +28,11 @@ export const SITE_URL = "https://perioxia.com";
 
 export const CONTACT_INFO = {
   email: "info@perioxia.com",
+  secondaryEmail: "mayanksharma@perioxia.com",
   phoneDisplay: "+91 70427 01064",
   phoneHref: "tel:+917042701064",
   phoneSchema: "+91-7042701064",
-  whatsappHref: "https://wa.me/917042701064",
+  whatsappHref: "https://wa.me/916239060064",
   linkedinHref: "https://www.linkedin.com/company/perioxia-technology/",
 };
 
