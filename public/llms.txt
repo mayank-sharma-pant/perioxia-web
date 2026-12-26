@@ -1,0 +1,34 @@
+# Perioxia Technology
+
+> Intelligent software infrastructure, AI visibility analytics, modular CRM architecture, and scalable data platforms built for the AI-first economy.
+
+## Overview
+Perioxia Technology builds foundational software systems and AI-first SaaS products engineered for scale, security, and operational precision.
+
+- Website: https://perioxia.com
+- Email: info@perioxia.com
+- Phone / WhatsApp: +91 70427 01064
+- LinkedIn: https://www.linkedin.com/company/perioxia-technology/
+
+## Offices
+- New Delhi, India
+- Gurugram, Haryana, India
+- Noida, Uttar Pradesh, India
+
+## Products
+- [Visiblo](https://visiblo.in/) ([Overview](https://perioxia.com/products/visiblo)): AI visibility analytics platform tracking brand presence across 150+ AI-powered search surfaces, recommendation engines, and knowledge panels.
+- [Perioxia CRM](https://crm.perioxia.com) ([Overview](https://perioxia.com/products/perioxia-crm)): Modular CRM platform built for product-led teams with a 6-stage lifecycle pipeline, structured data validation, role-based access control, and integration-ready APIs.
+
+## Capabilities
+- [AI Systems, Data Platforms & Product Engineering](https://perioxia.com/capabilities):
+  - Applied AI infrastructure for workflow automation and decision support
+  - Reliable data pipelines, observability layers, and scalable analytics foundations
+  - Custom product engineering with quarterly architecture mapping, monthly integration audits, and weekly reliability reviews
+
+## Blogs
+- [AI Visibility & Software Notes](https://perioxia.com/blogs): Guides on AI visibility, AI visibility checkers, and evaluating AI visibility monitoring tools.
+
+## Frequently Asked Questions
+- **What does Perioxia Technology build?** AI-first software products (Visiblo, Perioxia CRM) and custom AI systems and data platforms.
+- **Where are Perioxia Technology's offices located?** New Delhi; Gurugram, Haryana; and Noida, Uttar Pradesh.
+- **How can we start a project or request a demo?** Email info@perioxia.com or call/WhatsApp +91 70427 01064.

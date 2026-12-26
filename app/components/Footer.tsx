@@ -1,123 +1,180 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import Logo from "./Logo";
+import { CONTACT_INFO, OFFICE_LOCATIONS } from "../data/siteData";
 
 const footerLinks = [
-  { label: "About Us", href: "#approach" },
-  { label: "Services", href: "#what-we-do" },
-  { label: "Projects", href: "#projects" },
-  { label: "Process", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#hero" },
+  { label: "Visiblo", href: "/products/visiblo" },
+  { label: "Perioxia CRM", href: "/products/perioxia-crm" },
+  { label: "Capabilities", href: "/capabilities" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const socialLinks = [
-  { label: "WhatsApp", href: "https://wa.me/917042701064" },
-  { label: "Email", href: "mailto:info@perioxia.com" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/perioxia-technology/" },
+  { label: "WhatsApp", href: CONTACT_INFO.whatsappHref },
+  { label: "Email", href: `mailto:${CONTACT_INFO.email}` },
+  { label: "Phone", href: CONTACT_INFO.phoneHref },
+  { label: "LinkedIn", href: CONTACT_INFO.linkedinHref },
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+  const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!email.trim()) return;
     setSubmitted(true);
-  };
-
-  const handleScroll = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    targetId: string
-  ) => {
-    e.preventDefault();
-    const target = document.querySelector(targetId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
+    try {
+      await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Footer Quick Inquiry",
+          email,
+          message: "Callback requested via footer quick inquiry form.",
+        }),
+      });
+    } catch {
+      // Non-blocking fallback for environments without SMTP configured
     }
+    setEmail("");
   };
 
   return (
-    <footer className="relative border-t border-white/10 bg-transparent">
-      {/* Main footer content */}
-      <div className="container mx-auto px-6 py-16 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] items-start">
-        {/* Left: CTA + email */}
+    <footer className="relative border-t border-[var(--border-subtle)] bg-transparent">
+      <div className="container mx-auto px-6 py-16 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] items-start">
+        {/* Left: Direct callback */}
         <div>
-          <p className="text-xs uppercase tracking-[0.4em] text-secondary">
-            Get in touch
-          </p>
-          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary leading-tight">
-            Building critical infrastructure for the AI-first internet.
+          <h2 className="text-3xl sm:text-4xl font-normal text-primary leading-tight">
+            Ready to discuss your software architecture?
           </h2>
           <p className="mt-4 text-sm text-secondary max-w-xl">
-            Ready to transform your infrastructure? We&apos;ll respond within
-            one business day.
+            Leave your email for a callback, or reach us directly by email or phone. We respond within one business day.
           </p>
           <form
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
             onSubmit={handleSubmit}
           >
             <input
               type="email"
-              placeholder="your@email.com"
-              className="w-full sm:max-w-xs rounded-full border border-white/10 bg-transparent px-6 py-3 text-sm text-primary placeholder:text-secondary focus:border-[var(--accent)] focus:outline-none transition-all"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-label="Email address"
+              placeholder="name@company.com"
+              className="w-full sm:max-w-xs rounded-md border border-[var(--border-subtle)] bg-surface px-4 py-2.5 text-sm text-primary placeholder:text-secondary/60 focus:border-[var(--accent)] focus:outline-none transition-colors"
               required
             />
             <button
               type="submit"
-              className="shrink-0 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--accent)]/90 transition-colors"
+              className="shrink-0 rounded-md bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#3b5bdb] transition-colors"
             >
-              {submitted ? "Sent ✓" : "Send Signal"}
+              {submitted ? "Requested" : "Request Callback"}
             </button>
           </form>
-          <div className="mt-3 flex flex-col gap-2">
-            <p className="text-xs text-secondary">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-secondary">
+            <span>
               {submitted
-                ? "Thanks! We'll get back to you shortly."
-                : "Or email: info@perioxia.com"}
-            </p>
+                ? "Thanks, we will follow up shortly."
+                : "Direct:"}
+            </span>
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="text-primary hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
+            >
+              {CONTACT_INFO.email}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={CONTACT_INFO.phoneHref}
+              className="text-primary hover:text-[var(--accent)] underline underline-offset-4 transition-colors"
+            >
+              {CONTACT_INFO.phoneDisplay}
+            </a>
           </div>
         </div>
 
-        {/* Right: Company info */}
-        <div className="rounded-3xl glass-panel p-10 shadow-2xl shadow-[var(--accent)]/5">
-          <Logo className="mb-6" />
-          <p className="mt-3 text-sm text-secondary leading-relaxed">
-            Developing the software products and intelligent systems that lead the AI-first economy.
+        {/* Right: Company directory */}
+        <div className="rounded-lg surface-card p-8">
+          <Logo className="mb-5" />
+          <p className="text-sm text-secondary leading-relaxed">
+            Perioxia Technology builds Visiblo, Perioxia CRM, and custom data platforms.
           </p>
 
-          {/* Connect (Social & Links) */}
-          <div className="mt-10">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-secondary mb-3">
-              Connect
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-3">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-sm font-medium text-secondary hover:text-[var(--accent)] transition-colors"
-                  target={link.href.startsWith("http") ? "_blank" : "_self"}
-                  rel="noopener noreferrer"
-                >
-                  {link.label}
-                </a>
-              ))}
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            <div>
+              <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-secondary mb-3">
+                Explore
+              </h3>
+              <nav aria-label="Footer navigation" className="flex flex-col gap-2">
+                {footerLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className="text-sm text-secondary hover:text-primary transition-colors w-fit"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+
+            <div className="space-y-6">
+              {!isHomePage && (
+                <div>
+                  <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-secondary mb-3">
+                    Offices
+                  </h3>
+                  <ul className="space-y-1.5 text-sm text-secondary">
+                    {OFFICE_LOCATIONS.map((office) => (
+                      <li key={office.id}>{office.label}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div>
+                <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-secondary mb-3">
+                  Connect
+                </h3>
+                <div className="flex flex-wrap gap-x-4 gap-y-2">
+                  {socialLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      className="text-sm text-secondary hover:text-primary transition-colors"
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/5">
-        <div className="container mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3 text-xs text-secondary/80">
-            <span className="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse shadow-[0_0_10px_var(--accent)]" />
-            All systems operational
-          </div>
-          <p className="text-xs text-secondary/60">
-            © {new Date().getFullYear()} Perioxia Technology. All rights
-            reserved.
+      <div className="border-t border-[var(--border-subtle)]">
+        <div className="container mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          {!isHomePage && (
+            <p className="font-mono-tech text-xs text-secondary">
+              New Delhi · Gurugram, Haryana · Noida, Uttar Pradesh
+            </p>
+          )}
+          <p className="text-xs text-secondary">
+            © {new Date().getFullYear()} Perioxia Technology. All rights reserved.
           </p>
         </div>
       </div>

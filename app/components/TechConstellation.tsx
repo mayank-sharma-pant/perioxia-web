@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { X, ExternalLink, ArrowRight, ArrowUpRight } from "lucide-react";
+import { X, ExternalLink, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import SplitTextReveal from "./ui/SplitTextReveal";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,6 +22,9 @@ interface Panel {
   desc: string;
   cta: string;
   href: string;
+  internalHref: string;
+  imageSrc: string;
+  imageAlt: string;
   previewTitle: string;
   previewRows: PanelRow[];
   fullDescription: string;
@@ -32,18 +37,21 @@ interface Panel {
 const panels: Panel[] = [
   {
     name: "Visiblo",
-    status: "Live",
-    desc: "Visibility analytics for AI-first brands with clear, actionable signals.",
-    cta: "View Product",
+    status: "Production",
+    desc: "Visibility analytics for AI-first brands tracking citations and mentions across answer engines.",
+    cta: "Visit Visiblo",
     href: "https://visiblo.in/",
-    previewTitle: "Signal coverage",
+    internalHref: "/products/visiblo",
+    imageSrc: "/images/visiblo-preview.svg",
+    imageAlt: "Visiblo AI brand visibility trend chart across 152 tracked surfaces",
+    previewTitle: "Signal Coverage",
     previewRows: [
       { label: "Tracked surfaces", value: "152" },
       { label: "Coverage score", value: "84%" },
       { label: "Visibility delta", value: "+12%" },
     ],
     fullDescription:
-      "Visiblo is a visibility analytics platform purpose-built for AI-first brands. It tracks how and where your brand appears across AI-powered search surfaces, knowledge panels, and recommendation engines. Unlike traditional SEO tools, Visiblo focuses on the new frontier — understanding your brand's presence in AI-generated answers, chatbot recommendations, and intelligent search results. It provides clear, actionable signals so you can measure, optimize, and grow your visibility in the AI-first internet.",
+      "Visiblo is a visibility analytics platform purpose-built for brands operating in AI-first search. It tracks how and where your brand appears across AI-powered search surfaces, knowledge panels, and recommendation engines, giving teams measurable signals to improve citation share.",
     keyFeatures: [
       "Real-time tracking across 150+ AI-powered surfaces",
       "Coverage scoring with competitive benchmarking",
@@ -58,18 +66,21 @@ const panels: Panel[] = [
   },
   {
     name: "Perioxia CRM",
-    status: "Live",
-    desc: "A focused CRM designed for product-led teams and reliable data foundations.",
-    cta: "View Product",
+    status: "Production",
+    desc: "A focused CRM built for product-led teams that value clean data models and predictable pipelines.",
+    cta: "Visit Perioxia CRM",
     href: "https://crm.perioxia.com",
-    previewTitle: "Pipeline model",
+    internalHref: "/products/perioxia-crm",
+    imageSrc: "/images/perioxia-crm-preview.svg",
+    imageAlt: "Perioxia CRM 6-stage lifecycle pipeline and reporting grid diagram",
+    previewTitle: "Pipeline Specification",
     previewRows: [
-      { label: "Lifecycle stages", value: "6" },
-      { label: "Data readiness", value: "In build" },
-      { label: "Reporting grid", value: "Scoping" },
+      { label: "Lifecycle stages", value: "6 stages" },
+      { label: "Data schema", value: "Strict validation" },
+      { label: "Access model", value: "Role-based" },
     ],
     fullDescription:
-      "Our Custom CRM is being built from the ground up for product-led teams who need a reliable, structured data foundation for managing relationships. Instead of bolting on features to a generic CRM, we're designing every layer — from the data model to the reporting grid — to serve teams that care about clean data, clear lifecycle stages, and repeatable workflows. The CRM is designed to integrate seamlessly with internal tools, providing a unified view of customer relationships, pipeline health, and team performance.",
+      "Perioxia CRM is engineered from the ground up for product-led teams who need a reliable, structured data foundation for managing customer relationships. Every layer, from the relational schema to the reporting grid, is designed for clean lifecycle tracking and internal tool integration.",
     keyFeatures: [
       "6-stage lifecycle pipeline with custom transitions",
       "Structured data model with validation at every layer",
@@ -79,23 +90,26 @@ const panels: Panel[] = [
       "Audit logging for compliance and transparency",
     ],
     technologies: ["Next.js", "TypeScript", "SQLite", "Drizzle ORM", "TailwindCSS", "Node.js"],
-    timeline: "Currently in active development",
+    timeline: "Active production rollout",
     teamSize: "2 engineers",
   },
   {
     name: "Infrastructure & R&D",
     status: "Ongoing",
-    desc: "The underlying architecture and specialized labs that power our product ecosystem.",
-    cta: "View Labs",
-    href: "#approach",
-    previewTitle: "Delivery flow",
+    desc: "Foundational engineering, system architecture reviews, and reliability practices powering our software.",
+    cta: "Explore Capabilities",
+    href: "/capabilities",
+    internalHref: "/capabilities",
+    imageSrc: "/images/infrastructure-preview.svg",
+    imageAlt: "Perioxia Technology system architecture and R&D node topology diagram",
+    previewTitle: "Delivery Cadence",
     previewRows: [
       { label: "Architecture maps", value: "Quarterly" },
       { label: "Integration audits", value: "Monthly" },
       { label: "Reliability reviews", value: "Weekly" },
     ],
     fullDescription:
-      "Our Systems & Work practice covers the foundational engineering that makes every product possible. This includes system architecture design, integration planning, reliability engineering, and continuous infrastructure improvement. We maintain quarterly architecture maps, run monthly integration audits, and conduct weekly reliability reviews to ensure every system we build and maintain meets our standards for performance, security, and scalability.",
+      "Our engineering practice covers the foundational systems behind every product: architecture design, integration planning, reliability engineering, and continuous infrastructure improvement.",
     keyFeatures: [
       "Quarterly architecture mapping and review",
       "Monthly integration audits across all systems",
@@ -105,37 +119,51 @@ const panels: Panel[] = [
       "Documentation-first approach for knowledge sharing",
     ],
     technologies: ["Node.js", "Docker", "GitHub Actions", "PostgreSQL", "Redis", "Terraform"],
-    timeline: "Ongoing — continuous improvement",
-    teamSize: "Full team involvement",
+    timeline: "Ongoing, continuous improvement",
+    teamSize: "Full engineering team",
   },
 ];
 
 export default function TechConstellation() {
   const pinRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const [expandedProject, setExpandedProject] = useState<Panel | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const panelsEls = gsap.utils.toArray<HTMLElement>(".product-panel");
       const container = stageRef.current;
-      if (!container) return;
+      if (!container || panelsEls.length <= 1) return;
 
-      gsap.to(container, {
+      const tween = gsap.to(container, {
         xPercent: -((panelsEls.length - 1) * 100) / panelsEls.length,
         ease: "none",
         scrollTrigger: {
           trigger: pinRef.current,
           pin: true,
-          scrub: 1,
+          scrub: 0.8,
           start: "top top",
-          end: () => `+=${window.innerWidth * panelsEls.length}`,
+          end: () => `+=${window.innerWidth * (panelsEls.length - 1)}`,
           invalidateOnRefresh: true,
+          refreshPriority: 1,
+          onUpdate: (self) => {
+            const idx = Math.round(self.progress * (panelsEls.length - 1));
+            setActiveIndex(idx);
+          },
         },
       });
+
+      scrollTriggerRef.current = tween.scrollTrigger ?? null;
     }, pinRef);
 
-    return () => ctx.revert();
+    ScrollTrigger.refresh();
+
+    return () => {
+      scrollTriggerRef.current = null;
+      ctx.revert();
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -149,106 +177,190 @@ export default function TechConstellation() {
     };
   }, [expandedProject]);
 
+  const goToSlide = (targetIndex: number) => {
+    const clamped = Math.max(0, Math.min(panels.length - 1, targetIndex));
+    const st = scrollTriggerRef.current;
+    if (st && panels.length > 1) {
+      const progress = clamped / (panels.length - 1);
+      const targetY = st.start + (st.end - st.start) * progress;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    } else if (stageRef.current) {
+      gsap.to(stageRef.current, {
+        xPercent: -(clamped * 100) / panels.length,
+        duration: 0.6,
+        ease: "power3.out",
+      });
+      setActiveIndex(clamped);
+    }
+  };
+
   return (
     <>
-      {/* Heading — scrolls away naturally before pinning */}
-      <section id="products" className="relative pt-32 pb-16 bg-transparent">
-        <div className="container mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.4em] text-[var(--accent)] font-bold">
-            Our Product Ecosystem
+      {/* Section Heading */}
+      <section id="products" className="relative pt-24 pb-10 bg-transparent">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <SplitTextReveal
+              as="h2"
+              className="text-3xl sm:text-4xl lg:text-6xl font-normal text-primary tracking-tight"
+            >
+              Product Ecosystem
+            </SplitTextReveal>
+          </div>
+          <p className="font-mono-tech text-xs uppercase tracking-[0.18em] text-secondary">
+            Slide 0{activeIndex + 1} / 0{panels.length}
           </p>
-          <SplitTextReveal className="mt-4 text-3xl sm:text-4xl lg:text-7xl font-bold text-primary tracking-tight drop-shadow-lg">
-            Systems designed to lead.
-          </SplitTextReveal>
         </div>
       </section>
 
-      {/* Pinned horizontal scroll — cards get full viewport height */}
-      <div ref={pinRef} className="relative h-screen w-full overflow-hidden bg-transparent">
+      {/* Pinned horizontal scroll */}
+      <div
+        ref={pinRef}
+        className="relative h-screen w-full overflow-hidden bg-transparent flex flex-col justify-center"
+      >
         <div
           ref={stageRef}
-          className="flex h-full items-center"
+          className="flex h-[calc(100%-5rem)] items-center will-change-transform"
           style={{ width: `${panels.length * 100}vw` }}
         >
-          {panels.map((panel, index) => (
+          {panels.map((panel) => (
             <div
               key={panel.name}
               className="product-panel h-full flex items-center justify-center px-6 md:px-12"
               style={{ width: "100vw" }}
             >
               <div
-                className="w-full max-w-[1200px] mx-auto grid gap-8 lg:gap-16 lg:grid-cols-[1.1fr_0.9fr] items-center rounded-3xl border border-white/5 bg-white/5 backdrop-blur-2xl p-8 sm:p-12 lg:p-16 cursor-pointer group hover:border-[var(--accent)]/30 hover:bg-white/[0.07] hover:shadow-[0_0_80px_rgba(75,107,255,0.08)] transition-all duration-500"
-                style={{ animationDelay: `${index * 1.5}s` }}
+                className="w-full max-w-[1200px] mx-auto grid gap-8 lg:gap-14 lg:grid-cols-[1.1fr_0.9fr] items-center rounded-lg surface-card p-8 sm:p-12 cursor-pointer group hover:border-white/25 transition-colors"
                 onClick={() => setExpandedProject(panel)}
               >
                 {/* Left column */}
                 <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-3xl sm:text-4xl font-semibold text-primary">
+                  <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+                    <h3 className="text-2xl sm:text-3xl font-semibold text-primary">
                       {panel.name}
                     </h3>
-                    <span className="text-xs uppercase tracking-[0.3em] text-secondary">
+                    <span className="font-mono-tech text-xs uppercase tracking-wider text-secondary">
                       {panel.status}
                     </span>
                   </div>
-                  <p className="mt-4 text-sm text-secondary max-w-xl">{panel.desc}</p>
-                  <div className="mt-10 flex items-center gap-4">
+                  <p className="mt-5 text-base text-secondary max-w-xl leading-relaxed">
+                    {panel.desc}
+                  </p>
+                  <div className="mt-8 flex flex-wrap items-center gap-4">
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setExpandedProject(panel);
                       }}
-                      className="inline-flex items-center gap-2 rounded-full bg-white text-black px-6 py-3 text-sm font-semibold hover:bg-gray-200 hover:scale-[1.02] transition-all duration-300"
+                      className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#3b5bdb] transition-colors"
                     >
-                      View Details
-                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                      Specifications
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     </button>
-                    {panel.status === "Live" && (
+                    {panel.status === "Production" ? (
                       <a
                         href={panel.href}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 px-6 py-3 text-sm font-semibold text-secondary hover:border-[var(--accent)] hover:text-primary transition-all duration-300"
+                        aria-label={`${panel.cta} (opens in new tab)`}
+                        className="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] px-5 py-2.5 text-sm font-medium text-primary hover:border-white/30 transition-colors"
                       >
-                        Visit Site
-                        <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        {panel.cta}
+                        <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                       </a>
+                    ) : (
+                      <Link
+                        href={panel.internalHref}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] px-5 py-2.5 text-sm font-medium text-primary hover:border-white/30 transition-colors"
+                      >
+                        {panel.cta}
+                        <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      </Link>
                     )}
+                    <Link
+                      href={panel.internalHref}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-xs font-medium text-secondary hover:text-primary underline underline-offset-4 transition-colors"
+                    >
+                      Overview Page
+                    </Link>
                   </div>
-                  <p className="mt-4 text-[11px] text-secondary/60 italic group-hover:text-[var(--accent)]/80 transition-colors">
-                    Click anywhere on this card to expand details
-                  </p>
                 </div>
 
-                {/* Right column — preview panel */}
-                <div className="rounded-3xl border border-white/5 bg-black/40 p-6 md:p-8 backdrop-blur-md relative overflow-hidden">
-                  <div className="absolute -top-24 -right-24 w-48 h-48 bg-[var(--accent)]/20 rounded-full blur-[80px]" />
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.25em] text-secondary/70">
-                      <span className="font-semibold text-[var(--accent)]">
-                        {panel.previewTitle}
-                      </span>
-                      <span className="text-secondary/50">Live Snapshot</span>
-                    </div>
-                    <div className="mt-6 space-y-4">
-                      {panel.previewRows.map((row) => (
-                        <div key={row.label} className="group/row">
-                          <div className="flex items-center justify-between text-xs text-secondary/90 mb-2">
-                            <span>{row.label}</span>
-                            <span className="text-white font-medium">{row.value}</span>
-                          </div>
-                          <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
-                            <div className="h-full w-[75%] rounded-full bg-gradient-to-r from-[var(--accent)]/40 to-[var(--accent)] group-hover/row:w-[100%] transition-all duration-1000 ease-out" />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                {/* Right column: preview & specification table */}
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-dark)] p-6">
+                  <Image
+                    src={panel.imageSrc}
+                    alt={panel.imageAlt}
+                    width={480}
+                    height={140}
+                    unoptimized
+                    className="w-full h-auto rounded-md mb-5 border border-[var(--border-subtle)]"
+                  />
+                  <div className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-secondary mb-4">
+                    {panel.previewTitle}
                   </div>
+                  <dl className="divide-y divide-[var(--border-subtle)]">
+                    {panel.previewRows.map((row) => (
+                      <div
+                        key={row.label}
+                        className="flex items-center justify-between py-2.5 text-sm"
+                      >
+                        <dt className="text-secondary">{row.label}</dt>
+                        <dd className="font-mono-tech text-primary font-medium">
+                          {row.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Interactive Slider Controls */}
+        <div className="container mx-auto px-6 pb-8 flex items-center justify-between gap-4 z-20">
+          <div className="flex flex-wrap items-center gap-2">
+            {panels.map((panel, idx) => (
+              <button
+                key={panel.name}
+                type="button"
+                onClick={() => goToSlide(idx)}
+                className={`px-4 py-1.5 rounded-md text-xs font-medium transition-colors border ${
+                  activeIndex === idx
+                    ? "bg-[var(--accent)] text-white border-[var(--accent)]"
+                    : "bg-surface text-secondary border-[var(--border-subtle)] hover:text-primary hover:border-white/30"
+                }`}
+              >
+                {panel.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => goToSlide(activeIndex - 1)}
+              disabled={activeIndex === 0}
+              aria-label="Previous product slide"
+              className="p-2.5 rounded-md border border-[var(--border-subtle)] bg-surface text-primary hover:border-white/30 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goToSlide(activeIndex + 1)}
+              disabled={activeIndex === panels.length - 1}
+              aria-label="Next product slide"
+              className="p-2.5 rounded-md border border-[var(--border-subtle)] bg-surface text-primary hover:border-white/30 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+            >
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -256,82 +368,85 @@ export default function TechConstellation() {
       <AnimatePresence>
         {expandedProject && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-project-title"
             className="fixed inset-0 z-[100] flex items-center justify-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
             <motion.div
-              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+              className="absolute inset-0 bg-black/75"
               onClick={() => setExpandedProject(null)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              aria-hidden="true"
             />
             <motion.div
-              className="relative z-10 w-[95vw] max-w-5xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/10 bg-[var(--bg-elevated)] p-8 md:p-12 shadow-2xl"
-              initial={{ scale: 0.85, opacity: 0, y: 40 }}
+              className="relative z-10 w-[95vw] max-w-4xl max-h-[90vh] overflow-y-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-8 md:p-10 shadow-2xl"
+              initial={{ scale: 0.96, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.85, opacity: 0, y: 40 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              exit={{ scale: 0.96, opacity: 0, y: 16 }}
+              transition={{ duration: 0.2 }}
             >
               <button
+                type="button"
                 onClick={() => setExpandedProject(null)}
-                className="absolute top-6 right-6 p-2 rounded-full border border-white/10 bg-[var(--bg-surface)] text-secondary hover:text-primary hover:border-[var(--accent)] transition-colors"
+                className="absolute top-6 right-6 p-2 rounded-md border border-[var(--border-subtle)] bg-surface text-secondary hover:text-primary transition-colors"
                 aria-label="Close modal"
               >
-                <X className="w-5 h-5" strokeWidth={1.5} />
+                <X className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
               </button>
 
               <div className="flex items-center gap-4 mb-2">
-                <h2 className="text-4xl sm:text-5xl font-semibold text-primary">
+                <h2
+                  id="modal-project-title"
+                  className="text-3xl sm:text-4xl font-normal text-primary"
+                >
                   {expandedProject.name}
                 </h2>
-                <span
-                  className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${
-                    expandedProject.status === "Live"
-                      ? "bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30"
-                      : expandedProject.status === "In Development"
-                      ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
-                      : "bg-white/10 text-secondary border border-white/10"
-                  }`}
-                >
+                <span className="font-mono-tech px-2.5 py-1 rounded-md text-xs uppercase tracking-wider bg-surface text-secondary border border-[var(--border-subtle)]">
                   {expandedProject.status}
                 </span>
               </div>
 
-              <p className="mt-6 text-sm sm:text-base text-secondary leading-relaxed max-w-3xl">
+              <p className="mt-4 text-sm sm:text-base text-secondary leading-relaxed max-w-3xl">
                 {expandedProject.fullDescription}
               </p>
 
-              <div className="mt-10 grid gap-6 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-[var(--bg-surface)] p-6">
-                  <h3 className="text-xs uppercase tracking-[0.3em] text-secondary mb-4">
+              <div className="mt-8 grid gap-6 md:grid-cols-2">
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-surface p-6">
+                  <h3 className="font-mono-tech text-xs uppercase tracking-[0.2em] text-secondary mb-4">
                     Key Features
                   </h3>
-                  <ul className="space-y-3">
+                  <ul className="space-y-2.5">
                     {expandedProject.keyFeatures.map((feature) => (
                       <li
                         key={feature}
                         className="flex items-start gap-3 text-sm text-primary"
                       >
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0" />
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0"
+                        />
                         {feature}
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div className="space-y-6">
-                  <div className="rounded-2xl border border-white/10 bg-[var(--bg-surface)] p-6">
-                    <h3 className="text-xs uppercase tracking-[0.3em] text-secondary mb-4">
+                  <div className="rounded-lg border border-[var(--border-subtle)] bg-surface p-6">
+                    <h3 className="font-mono-tech text-xs uppercase tracking-[0.2em] text-secondary mb-4">
                       Technology Stack
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {expandedProject.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1.5 rounded-full text-xs font-medium text-primary border border-white/10 bg-[var(--bg-elevated)] hover:border-[var(--accent)]/40 transition-colors"
+                          className="font-mono-tech px-2.5 py-1 rounded-md text-xs text-primary border border-[var(--border-subtle)] bg-[var(--bg-dark)]"
                         >
                           {tech}
                         </span>
@@ -339,16 +454,16 @@ export default function TechConstellation() {
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="rounded-2xl border border-white/10 bg-[var(--bg-surface)] p-5">
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-secondary">
+                    <div className="rounded-lg border border-[var(--border-subtle)] bg-surface p-5">
+                      <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-secondary">
                         Timeline
                       </p>
                       <p className="mt-2 text-sm font-medium text-primary">
                         {expandedProject.timeline}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-[var(--bg-surface)] p-5">
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-secondary">
+                    <div className="rounded-lg border border-[var(--border-subtle)] bg-surface p-5">
+                      <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-secondary">
                         Team
                       </p>
                       <p className="mt-2 text-sm font-medium text-primary">
@@ -356,40 +471,25 @@ export default function TechConstellation() {
                       </p>
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-[var(--bg-surface)] p-6">
-                    <h3 className="text-xs uppercase tracking-[0.3em] text-secondary mb-4">
-                      {expandedProject.previewTitle}
-                    </h3>
-                    <div className="space-y-3">
-                      {expandedProject.previewRows.map((row) => (
-                        <div
-                          key={row.label}
-                          className="flex items-center justify-between text-sm"
-                        >
-                          <span className="text-secondary">{row.label}</span>
-                          <span className="font-semibold text-primary">{row.value}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </div>
 
-              <div className="mt-10 flex items-center gap-4">
-                {expandedProject.status === "Live" && (
+              <div className="mt-8 flex items-center gap-4">
+                {expandedProject.status === "Production" && (
                   <a
                     href={expandedProject.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-8 py-3 text-sm font-semibold text-white hover:bg-[var(--accent)]/90 transition-colors"
+                    className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#3b5bdb] transition-colors"
                   >
-                    Visit {expandedProject.name}
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                    {expandedProject.cta}
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 )}
                 <button
+                  type="button"
                   onClick={() => setExpandedProject(null)}
-                  className="inline-flex items-center rounded-full border border-white/10 px-8 py-3 text-sm font-semibold text-secondary hover:border-[var(--accent)] hover:text-primary transition"
+                  className="inline-flex items-center rounded-md border border-[var(--border-subtle)] px-6 py-2.5 text-sm font-medium text-secondary hover:text-primary transition-colors"
                 >
                   Close
                 </button>

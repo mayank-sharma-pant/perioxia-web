@@ -1,79 +1,87 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, useEffect } from "react";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
-import GlowFollower from "./ui/GlowFollower";
+import Link from "next/link";
+import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import SplitTextReveal from "./ui/SplitTextReveal";
-import { Cpu, Database, Boxes } from "lucide-react";
 import { motion } from "framer-motion";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const focusAreas = [
+const capabilities = [
   {
+    index: "01",
     title: "AI Systems",
-    desc: "Applied AI infrastructure for automation, decision support, and intelligent product experiences.",
-    icon: Cpu,
+    desc: "Applied AI infrastructure for workflow automation, retrieval pipelines, and decision support inside production software.",
+    deliverables: "Evaluation harnesses · Tool-use agents · Prompt & model routing",
   },
   {
+    index: "02",
     title: "Data Platforms",
-    desc: "Reliable data pipelines, observability layers, and scalable analytics foundations.",
-    icon: Database,
+    desc: "Structured ingestion pipelines, observability layers, and analytical schemas built for predictable query performance.",
+    deliverables: "Event pipelines · Relational modeling · Telemetry & alerting",
   },
   {
+    index: "03",
     title: "Product Engineering",
-    desc: "Purpose-built software for internal operations, workflows, and intelligent tools.",
-    icon: Boxes,
+    desc: "End-to-end web applications, internal operational tools, and APIs designed for long-term maintainability.",
+    deliverables: "Full-stack TypeScript · Role-based access · Auditability",
   },
 ];
 
 export default function SolutionsGrid() {
-  const [mounted, setMounted] = useState(false);
   const container = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Favoring Framer Motion for entry reliability
-  
   return (
-    <section ref={container} id="what-we-do" className="bg-transparent py-32 relative">
-      <div className="container mx-auto px-6">
-        <div className="max-w-2xl">
-          <p className="inline-block px-3 py-1 rounded-full border border-[var(--accent)]/30 text-[10px] uppercase tracking-[0.4em] text-[var(--accent)] bg-[var(--accent)]/5 mb-6">
-            Product DNA
-          </p>
-          <SplitTextReveal className="text-3xl sm:text-4xl lg:text-6xl font-semibold text-primary">
-            Focused capabilities for AI-first products.
+    <section
+      ref={container}
+      id="what-we-do"
+      className="bg-transparent py-28 border-t border-[var(--border-subtle)]"
+    >
+      <div className="container mx-auto px-6 grid gap-12 lg:grid-cols-12 items-start">
+        <div className="lg:col-span-5 space-y-4">
+          <SplitTextReveal
+            as="h2"
+            className="text-3xl sm:text-4xl lg:text-5xl font-normal text-primary"
+          >
+            Engineering Capabilities
           </SplitTextReveal>
-          <p className="mt-4 text-base text-secondary/80 max-w-xl leading-relaxed">
-            We build the specialized engines that power predictable AI workflows and high-performance data architecture.
+          <p className="text-base text-secondary leading-relaxed">
+            Every system we ship is backed by explicit data contracts, automated verification, and weekly reliability reviews.
           </p>
-        </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {mounted && focusAreas.map((area, index) => (
-            <motion.div
-              key={area.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+          <div className="pt-2">
+            <Link
+              href="/capabilities"
+              className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-[var(--accent)] transition-colors"
             >
-              <GlowFollower
-                className="focus-card float-card rounded-3xl glass-panel h-full"
-              >
-                <div className="p-8">
-                  {area.icon && (
-                    <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)]">
-                      <area.icon className="h-6 w-6" strokeWidth={1.5} />
-                    </div>
-                  )}
-                  <h3 className="text-xl font-semibold text-primary">{area.title}</h3>
-                  <p className="mt-4 text-base text-secondary/80 leading-relaxed">{area.desc}</p>
-                </div>
-              </GlowFollower>
+              Read full capabilities overview
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+          {capabilities.map((cap, index) => (
+            <motion.div
+              key={cap.title}
+              initial={false}
+              whileInView={{ clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="py-8 grid gap-4 sm:grid-cols-[3.5rem_1fr]"
+            >
+              <span className="font-mono-tech text-sm text-secondary pt-1">
+                {cap.index}
+              </span>
+              <div>
+                <h3 className="text-xl font-semibold text-primary">
+                  {cap.title}
+                </h3>
+                <p className="mt-2 text-sm sm:text-base text-secondary leading-relaxed">
+                  {cap.desc}
+                </p>
+                <p className="mt-3 font-mono-tech text-xs text-secondary/80">
+                  {cap.deliverables}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
